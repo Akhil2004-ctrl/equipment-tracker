@@ -1,0 +1,28 @@
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: equiptrack-redis
+    ports:
+      - "6379:6379"
+
+  web:
+    build: .
+    container_name: equiptrack-web
+
+    command: >
+      sh -c "python manage.py migrate &&
+             python -m daphne -b 0.0.0.0 -p 8000 config.asgi:application"
+
+    ports:
+      - "8000:8000"
+
+    environment:
+      DEBUG: "True"
+      DJANGO_SECRET_KEY: "replace-this-with-a-new-secret-key"
+      REDIS_URL: "redis://redis:6379/0"
+
+    depends_on:
+      - redis
+
+    volumes:
+      - ./backend/db.sqlite3:/app/backend/db.sqlite3

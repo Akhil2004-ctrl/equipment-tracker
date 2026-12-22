@@ -1,0 +1,264 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>EquipTrack | Equipment Management</title>
+
+    <link rel="stylesheet" href="{% static 'style.css' %}" />
+  </head>
+
+  <body>
+    <div class="app-layout">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-icon">E</div>
+          <div>
+            <h2>EquipTrack</h2>
+            <span>Management Suite</span>
+          </div>
+        </div>
+
+        <div class="nav-section">
+          <p class="nav-heading">WORKSPACE</p>
+
+          <a href="#" class="nav-link active">
+            <span>▦</span>
+            Dashboard
+          </a>
+
+          <a href="#inventory" class="nav-link">
+            <span>▤</span>
+            Equipment
+          </a>
+        </div>
+
+        <div class="sidebar-bottom">
+          <div class="support-card">
+            <div class="support-icon">?</div>
+            <h4>Need assistance?</h4>
+            <p>Manage your equipment with confidence.</p>
+          </div>
+
+          <div class="profile">
+            <div class="avatar">AK</div>
+            <div>
+              <strong>Administrator</strong>
+              <span>Equipment Manager</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="breadcrumb">Workspace / Overview</p>
+            <h1>Equipment Dashboard</h1>
+          </div>
+
+          <div class="topbar-right">
+            <div class="connection-status">
+              <span class="online-dot" id="connectionDot"></span>
+              <span id="connectionText">Connecting...</span>
+            </div>
+
+            <div class="date-label" id="currentDate"></div>
+          </div>
+        </header>
+
+        <section class="hero">
+          <div class="hero-content">
+            <span class="hero-tag">EQUIPMENT OPERATIONS</span>
+
+            <h2>Manage your equipment.<br />Stay in control.</h2>
+
+            <p>
+              Monitor equipment availability, track operational status and
+              manage your inventory in one place.
+            </p>
+
+            <a href="#inventory" class="hero-button"> Explore Inventory → </a>
+          </div>
+
+          <div class="hero-graphic">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="hero-circle">E</div>
+          </div>
+        </section>
+
+        <section class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-top">
+              <span>Total Equipment</span>
+              <span class="stat-icon purple">▦</span>
+            </div>
+
+            <h2 id="total">0</h2>
+            <p>Registered equipment</p>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span>Available</span>
+              <span class="stat-icon green">✓</span>
+            </div>
+
+            <h2 id="available">0</h2>
+            <p>Ready for operation</p>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span>In Use</span>
+              <span class="stat-icon blue">↗</span>
+            </div>
+
+            <h2 id="inuse">0</h2>
+            <p>Currently operating</p>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span>Maintenance</span>
+              <span class="stat-icon orange">⚙</span>
+            </div>
+
+            <h2 id="maintenance">0</h2>
+            <p>Requires attention</p>
+          </div>
+        </section>
+
+        <section class="content-grid">
+          <div class="panel add-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="section-label">INVENTORY CONTROL</span>
+                <h2 id="formTitle">Add Equipment</h2>
+              </div>
+
+              <span class="heading-icon">＋</span>
+            </div>
+
+            <form id="equipmentForm">
+              <input type="hidden" id="equipmentId" />
+
+              <div class="form-group">
+                <label for="name">Equipment Name</label>
+
+                <input
+                  type="text"
+                  id="name"
+                  placeholder="Enter equipment name"
+                  maxlength="150"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="type">Equipment Type</label>
+
+                <input
+                  type="text"
+                  id="type"
+                  placeholder="e.g. Underwater Camera"
+                  maxlength="100"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="status">Current Status</label>
+
+                <select id="status" required>
+                  <option value="Available">Available</option>
+                  <option value="In Use">In Use</option>
+                  <option value="Maintenance">Maintenance</option>
+                </select>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="primary-button" id="submitButton">
+                  Add Equipment
+                </button>
+
+                <button
+                  type="button"
+                  class="secondary-button"
+                  id="cancelEdit"
+                  hidden
+                >
+                  Cancel
+                </button>
+              </div>
+
+              <p class="form-message" id="formMessage" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <div class="panel inventory-panel" id="inventory">
+            <div class="inventory-heading">
+              <div>
+                <span class="section-label">ASSET DIRECTORY</span>
+                <h2>Equipment Inventory</h2>
+                <p>Manage and monitor registered equipment.</p>
+              </div>
+
+              <span class="inventory-count" id="inventoryCount">0 Items</span>
+            </div>
+
+            <div class="toolbar">
+              <div class="search-box">
+                <span>⌕</span>
+
+                <input
+                  type="search"
+                  id="searchEquipment"
+                  placeholder="Search equipment..."
+                />
+              </div>
+
+              <select id="filterStatus" class="filter-select">
+                <option value="All">All Status</option>
+                <option value="Available">Available</option>
+                <option value="In Use">In Use</option>
+                <option value="Maintenance">Maintenance</option>
+              </select>
+            </div>
+
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Equipment</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+
+                <tbody id="equipmentList">
+                  <tr>
+                    <td colspan="4" class="empty-state">
+                      Loading equipment...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <footer>
+          <span>© 2026 EquipTrack Management Suite</span>
+          <span>Equipment Operations Dashboard</span>
+        </footer>
+      </main>
+    </div>
+
+    <script src="{% static 'script.js' %}" defer></script>
+  </body>
+</html>
